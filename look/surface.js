@@ -174,7 +174,7 @@ window.Surface = (canvas, options = {}) => {
     for (let j = 0; j < R; j += 1) for (let i = 0; i < C; i += 1) delay[j * C + i] = (i * 0.0042 + (R - j) * 0.0038 + grain[j * C + i] * 0.10) * (opts.quick ? 0.35 : 1);
     was = { ground: [...now.ground], shade: [...now.shade] }; const y0 = first ? 0 : height(); to = { ground: hex(s.ground[+dark]), shade: hex(s.shade[+dark]) }; Object.assign(to, aim());
     if (first) { cam = { ...to }; was = { ground: [...to.ground], shade: [...to.shade] }; for (let i = 0; i < N * 3; i += 1) color[i] = to.ground[i % 3]; }
-    from = { ...cam }; drift = 0; const away = !first && !opts.again && Math.abs(y0 - Math.max(to.y, (line + GAP) / canvas.clientHeight + to.crest / 2)) > 0.35;
+    from = { ...cam }; drift = 0; const away = !first && !opts.again && Math.abs(y0 - Math.max(to.y, (line + gap()) / canvas.clientHeight + to.crest / 2)) > 0.35;
     if (away) { Object.assign(cam, to); from = { ...to }; was = { ground: [...to.ground], shade: [...to.shade] }; color.set(tint); done.fill(1); h.fill(0); v.fill(0); waves.length = 0; } // it comes in from below, unseen until then: nothing of the last scene stays behind its words
     else if (!first && !still.matches) drift = y0 - height();
     if (still.matches) { h.set(goal); v.fill(0); color.set(tint); done.fill(1); since = 99; }
@@ -183,13 +183,14 @@ window.Surface = (canvas, options = {}) => {
   const wake = () => { calm = 0; if (!running) { running = true; last = performance.now(); requestAnimationFrame(frame); } };
 
   // The picture stays under the words: it stands where its scene wants it, or lower, and smaller when the window is short.
-  const GAP = 30; const height = () => Math.max(cam.y, (line + GAP) / canvas.clientHeight + cam.crest / 2);
+  // On a phone the ground around HELLO WORLD reaches well above its letters.
+  const gap = () => (scene === 'hello' && tall() ? 100 : 30); const height = () => Math.max(cam.y, (line + gap()) / canvas.clientHeight + cam.crest / 2);
   function aim() {
     const c = SCENES[scene].view(); const wide = c.wide; const g = to.ground;
     const seen = []; for (let i = 0; i < N; i += 1) { const out = smooth(0.62, 1, Math.hypot(((i % C) + 0.5 - C / 2) / (C / 2), (((i / C) | 0) + 0.5 - R / 2) / (R / 2))); if (Math.max(...[0, 1, 2].map((q) => Math.abs(tint[i * 3 + q] - g[q]))) * (1 - out) > 0.1) seen.push(i); }
     for (;;) { // how far up its highest block reaches, wherever the pointer leans it
       c.crest = -9; let foot = 9; for (const lean of [-1, 0, 1]) { const { m } = camera(c, lean).matrix; for (const i of seen) { const x = (i % C) + 0.5 - C / 2; const z = ((i / C) | 0) - R / 2; const y = goal[i]; const q = (m[1] * x + m[5] * y + m[9] * z + m[13]) / (m[3] * x + m[7] * y + m[11] * z + m[15]); if (q > c.crest) c.crest = q; if (q < foot) foot = q; } }
-      const need = (rest + GAP) / canvas.clientHeight + c.crest / 2; const fits = need <= c.y + 0.05 && !c.whole || c.whole && Math.max(c.y, need) - foot / 2 < 0.94;
+      const need = (rest + gap()) / canvas.clientHeight + c.crest / 2; const fits = need <= c.y + 0.05 && !c.whole || c.whole && Math.max(c.y, need) - foot / 2 < 0.94;
       if (fits || c.wide > wide * (c.whole ? 1.8 : 1.4)) return c; c.wide *= 1.06;
     }
   }
