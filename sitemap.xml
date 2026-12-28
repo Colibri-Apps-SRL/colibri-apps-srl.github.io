@@ -11,12 +11,22 @@
     <xhtml:link rel="alternate" hreflang="ro" href="https://colibri-apps.com/mizerie/ro/"/>
   </url>
   <url>
+    <loc>https://colibri-apps.com/mizerie/en/support.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://colibri-apps.com/mizerie/en/support.html"/>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://colibri-apps.com/mizerie/ro/support.html"/>
+  </url>
+  <url>
     <loc>https://colibri-apps.com/mizerie/licences/</loc>
   </url>
   <url>
     <loc>https://colibri-apps.com/mizerie/ro/</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://colibri-apps.com/mizerie/en/"/>
     <xhtml:link rel="alternate" hreflang="ro" href="https://colibri-apps.com/mizerie/ro/"/>
+  </url>
+  <url>
+    <loc>https://colibri-apps.com/mizerie/ro/support.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://colibri-apps.com/mizerie/en/support.html"/>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://colibri-apps.com/mizerie/ro/support.html"/>
   </url>
   <url>
     <loc>https://colibri-apps.com/ro/</loc>
