@@ -4,7 +4,7 @@
   const root = document.documentElement; const wants = matchMedia('(prefers-color-scheme: dark)');
   const words = (name) => document.querySelector(`[data-${name}]`)?.dataset[name].split('|').map((w) => w.split(' ')) ?? []; // each word on a line of its own
   const signs = words('words'); const canvas = document.getElementById('surface');
-  let surface = null; try { surface = window.Surface(canvas, { dark: wants.matches, words: signs[0], hello: words('hello')[0] }); } catch (e) { console.error(e); }
+  let surface = null; try { surface = window.Surface(canvas, { dark: wants.matches, widest: () => parseFloat(getComputedStyle(root).getPropertyValue('--picture')), words: signs[0], hello: words('hello')[0] }); } catch (e) { console.error(e); }
   if (surface) root.classList.add('live'); else canvas.hidden = true;
 
   // The surface becomes whatever the visitor is reading.

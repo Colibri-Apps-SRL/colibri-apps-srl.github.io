@@ -1,5 +1,5 @@
 // The live surface: a board of blocks that rises into whatever the page is about. WebGL 2, no library.
-//   const s = Surface(canvas, { dark, words: ['DISCO', 'BALL'], hello: ['HELLO', 'WORLD'] }); s.show('ski'); s.word(['SOUP']); s.point(x, y); s.tap(x, y)
+//   const s = Surface(canvas, { dark, widest: () => 1500, words: ['DISCO', 'BALL'], hello: ['HELLO', 'WORLD'] }); s.show('ski'); s.word(['SOUP']); s.point(x, y); s.tap(x, y)
 // It draws only while something moves, and it moves only when the visitor does something.
 // Where the browser has no 3D graphics (some app viewers, a blocked graphics card), the processor draws the same picture on a flat canvas.
 window.Surface = (canvas, options = {}) => {
@@ -50,7 +50,7 @@ window.Surface = (canvas, options = {}) => {
       fill(dark) { const flat = hex(dark ? '#24262d' : '#f1f1f4'); for (let i = 0; i < N; i += 1) set(i, folds.h[i], folds.c[i] ? folds.c[i].map((v) => clamp(v * (0.96 + grain[i] * 0.08))) : flat); },
     },
     ski: {
-      ground: ['#ffdfc0', '#2a1737'], shade: ['#a5668f', '#4a2768'], view: () => ({ wide: tall() ? 84 : 128, pitch: 25, turn: 16, y: tall() ? 0.78 : 0.76, z: 17 }),
+      ground: ['#ffdfc0', '#2a1737'], shade: ['#a5668f', '#4a2768'], view: () => ({ wide: tall() ? 92 : 160, pitch: 25, turn: 16, y: tall() ? 0.76 : 0.7, z: 17 }),
       fill(dark) {
         const [snow, warm, deep, tree, line] = (dark ? ['#ffd3a8', '#f5a88c', '#c96a86', '#3b1f55', '#ffc61a'] : ['#fffaf2', '#f9d3c2', '#dd9fae', '#4a2a5e', '#ffc61a']).map(hex);
         const at = (i) => land[i] >> 1;
@@ -186,7 +186,7 @@ window.Surface = (canvas, options = {}) => {
   // On a phone the ground around HELLO WORLD reaches well above its letters.
   const gap = () => (scene === 'hello' && tall() ? 100 : 30); const height = () => Math.max(cam.y, (line + gap()) / canvas.clientHeight + cam.crest / 2);
   function aim() {
-    const c = SCENES[scene].view(); const wide = c.wide; const g = to.ground;
+    const c = SCENES[scene].view(); c.wide *= Math.max(1, canvas.clientWidth / (options.widest?.() || Infinity)); const wide = c.wide; const g = to.ground;
     const seen = []; for (let i = 0; i < N; i += 1) { const out = smooth(0.62, 1, Math.hypot(((i % C) + 0.5 - C / 2) / (C / 2), (((i / C) | 0) + 0.5 - R / 2) / (R / 2))); if (Math.max(...[0, 1, 2].map((q) => Math.abs(tint[i * 3 + q] - g[q]))) * (1 - out) > 0.1) seen.push(i); }
     for (;;) { // how far up its highest block reaches, wherever the pointer leans it
       c.crest = -9; let foot = 9; for (const lean of [-1, 0, 1]) { const { m } = camera(c, lean).matrix; for (const i of seen) { const x = (i % C) + 0.5 - C / 2; const z = ((i / C) | 0) - R / 2; const y = goal[i]; const q = (m[1] * x + m[5] * y + m[9] * z + m[13]) / (m[3] * x + m[7] * y + m[11] * z + m[15]); if (q > c.crest) c.crest = q; if (q < foot) foot = q; } }

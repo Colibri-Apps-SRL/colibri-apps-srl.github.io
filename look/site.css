@@ -21,6 +21,9 @@
   --yellow: light-dark(#ffc933, #ffc933);
   --on-yellow: light-dark(#23102b, #23102b);
   --gutter: max(5vw, 20px);
+  --page: 1500px; /* how wide the words and tables get */
+  --picture: 9999; /* the window, in pixels, from which the live picture stops growing */
+  --high: clamp(64px, 9vh, 104px); /* where an app's words stay while its picture is read */
 }
 * { box-sizing: border-box; min-width: 0; }
 html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
@@ -38,10 +41,12 @@ nav { display: flex; gap: clamp(14px, 2.4vw, 34px); font-weight: 600; font-size:
 
 /* A scene: words, and under them what the surface becomes. */
 .scene { position: relative; min-height: max(128vh, 800px); padding: clamp(104px, 13vh, 150px) var(--gutter) 0; pointer-events: none; } .scene :is(a, button, p, dl) { pointer-events: auto; }
-.scene ~ .scene { padding-top: clamp(64px, 9vh, 104px); } .scene.short { min-height: max(100vh, 720px); }
-.words { display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr); gap: 20px clamp(28px, 6vw, 110px); align-items: start; max-width: 1500px; margin: auto; }
+.scene ~ .scene { padding-top: var(--high); } .scene.short { min-height: max(100vh, 720px); }
+.words { display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr); gap: 20px clamp(28px, 6vw, 110px); align-items: start; max-width: var(--page); margin: auto; }
 /* The bird turns into the first app's picture where it stands, and the words above it change with it: the two scenes share the first screen. */
 .live .first { min-height: 0; height: 135vh; } .live .first .words { position: sticky; top: clamp(104px, 13vh, 150px); } .live .second { margin-top: -100vh; }
+/* An app's words stay where they are until its table has come up to them; the line at the foot of the window stays under them. */
+.live .scene:is(.ski, .mizerie) .words { position: sticky; top: var(--high); }
 .live :is(.first, .second) :is(.words, .note) { transition: opacity .4s .2s; } .live body:not(.on-studio) .first :is(.words, .note), .live .on-studio .second :is(.words, .note) { opacity: 0; transition: opacity .2s; }
 .live body:not(.on-studio) .first :is(p, a), .live .on-studio .second :is(p, a) { pointer-events: none; }
 h1, .scene h2 { font-weight: 700; font-size: clamp(42px, 6vw, 94px); line-height: .98; letter-spacing: -.025em; }
@@ -51,7 +56,7 @@ h1, .scene h2 { font-weight: 700; font-size: clamp(42px, 6vw, 94px); line-height
 .go { display: flex; flex-wrap: wrap; gap: 10px 26px; } .app { display: inline-flex; align-items: center; gap: 12px; font-weight: 700; text-decoration: none; padding: 4px 0; } .app img { width: 46px; height: 46px; border-radius: 23%; } .app span { line-height: 1.2; } .app small { display: block; font-weight: 400; font-size: 15px; }
 .links { display: flex; flex-wrap: wrap; gap: 0 22px; font-size: 16px; } .links a { padding: 11px 0; }
 .app:hover { text-decoration: underline; text-underline-offset: 5px; text-decoration-thickness: 2px; }
-.note { display: none; position: absolute; left: var(--gutter); top: calc(max(100vh, 640px) - 72px); top: calc(max(100svh, 640px) - 72px); max-width: calc(100% - 2 * var(--gutter)); padding: 9px 16px; border-radius: 8px; font-size: 15px; font-weight: 600; line-height: 1.35; background: var(--studio); } .live .note { display: block; }
+.note { display: none; position: sticky; top: calc(100vh - 72px); top: calc(100svh - 72px); width: fit-content; margin: 24px 0; padding: 9px 16px; border-radius: 8px; font-size: 15px; font-weight: 600; line-height: 1.35; background: var(--studio); } .live .note { display: block; }
 .ski .note { background: var(--snow); } .mizerie .note { padding: 0; background: none; }
 button, .button { display: inline-block; font: inherit; font-weight: 700; font-size: 17px; border: 0; cursor: pointer; padding: 13px 22px; border-radius: 8px; background: var(--ink); color: var(--studio); text-decoration: none; transition: transform .2s; }
 .next, #held button { background: var(--yellow); color: var(--on-yellow); } button:hover, .button:hover { transform: translateY(-2px); } button:active { transform: translateY(1px); }
@@ -77,8 +82,8 @@ button, .button { display: inline-block; font: inherit; font-weight: 700; font-s
 .phone figcaption { position: absolute; left: calc(26.6 * var(--k)); top: calc(55 * var(--k)); width: max-content; font-weight: 800; font-size: calc(8.2 * var(--k)); line-height: 1; letter-spacing: -.01em; white-space: nowrap; pointer-events: none; }
 .phone.up .screen { opacity: 0; } .phone.up .body { opacity: 0; transition: opacity .12s; } .phone.up .shadow { opacity: 0; }
 .hint { display: none; width: fit-content; margin: calc(-8 * min(.272vw, 6px)) var(--gutter) 0 auto; position: relative; padding: 9px 16px; border-radius: 8px; font-size: 15px; font-weight: 600; line-height: 1.35; pointer-events: none; color: var(--on-yellow); background: var(--yellow); } .live .hint { display: block; }
-.moments { list-style: none; margin: clamp(20px, 3vw, 44px) auto 0; padding: 0 var(--gutter); max-width: 1500px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr)); gap: 20px 40px; font-size: clamp(17px, 1.3vw, 20px); line-height: 1.4; text-wrap: pretty; } .moments b { display: block; font-size: 1.12em; }
-.facts-line { max-width: 1500px; margin: clamp(24px, 2.6vw, 40px) auto 0; padding: 0 var(--gutter); font-weight: 600; font-size: clamp(17px, 1.3vw, 20px); text-wrap: pretty; }
+.moments { list-style: none; margin: clamp(20px, 3vw, 44px) auto 0; padding: 0 var(--gutter); max-width: var(--page); display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr)); gap: 20px 40px; font-size: clamp(17px, 1.3vw, 20px); line-height: 1.4; text-wrap: pretty; } .moments b { display: block; font-size: 1.12em; }
+.facts-line { max-width: var(--page); margin: clamp(24px, 2.6vw, 40px) auto 0; padding: 0 var(--gutter); font-weight: 600; font-size: clamp(17px, 1.3vw, 20px); text-wrap: pretty; }
 
 /* A phone picked up from the table. --m is pixels per millimeter, as large as the window lets it be. */
 #held { --m: min((100dvh - 150px) / 152.6, 86vw / 75.5, 5.4px); width: 100vw; height: 100dvh; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; background: none; color: var(--show); overflow: hidden; touch-action: none; cursor: pointer; }
@@ -92,7 +97,7 @@ button, .button { display: inline-block; font: inherit; font-weight: 700; font-s
 .facts { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 7px 22px; font-size: 17px; line-height: 1.35; } .facts dt { color: var(--soft); } .facts dd { font-weight: 600; } .whole { white-space: nowrap; } .facts .open { font-weight: 400; color: var(--soft); font-style: italic; }
 
 /* A page to read: the app and its papers on the left, the text beside them. */
-.paper { display: grid; grid-template-columns: minmax(0, 260px) minmax(0, 46rem); gap: 28px clamp(36px, 7vw, 120px); max-width: calc(1500px + 2 * var(--gutter)); margin: auto; padding: clamp(112px, 15vh, 160px) var(--gutter) clamp(64px, 9vw, 130px); }
+.paper { display: grid; grid-template-columns: minmax(0, 260px) minmax(0, 46rem); gap: 28px clamp(36px, 7vw, 120px); max-width: calc(var(--page) + 2 * var(--gutter)); margin: auto; padding: clamp(112px, 15vh, 160px) var(--gutter) clamp(64px, 9vw, 130px); }
 .aside { align-self: start; position: sticky; top: 28px; display: grid; gap: 18px; } .aside .app { font-size: 20px; } .aside .app img { width: 56px; height: 56px; }
 .aside ul { list-style: none; display: grid; border-top: 1px solid var(--line); } .aside li { border-bottom: 1px solid var(--line); } .aside li a { display: block; padding: 11px 0; text-decoration: none; } .aside li a:hover { text-decoration: underline; } .aside [aria-current] { font-weight: 700; }
 .text h1 { font-size: clamp(36px, 4.4vw, 66px); line-height: 1.02; margin-bottom: .5em; } .text h2 { font-size: 26px; line-height: 1.2; letter-spacing: -.01em; margin: 1.9em 0 .5em; } .text h3 { font-size: 20px; line-height: 1.3; margin: 1.6em 0 .3em; }
@@ -101,7 +106,7 @@ button, .button { display: inline-block; font: inherit; font-weight: 700; font-s
 .text :is(mark, .open) { background: var(--yellow); color: var(--on-yellow); padding: 0 .2em; border-radius: 4px; } .text .draft { background: var(--yellow); color: var(--on-yellow); padding: 12px 16px; border-radius: 8px; font-weight: 600; font-size: 16px; }
 details { border-bottom: 1px solid var(--line); } summary { padding: 11px 0; cursor: pointer; font-weight: 600; } pre { white-space: pre-wrap; overflow-wrap: anywhere; font-size: 13px; line-height: 1.5; margin: 0 0 20px; }
 
-footer { position: relative; background: var(--deep); color: var(--on-deep); padding: clamp(48px, 6vw, 92px) var(--gutter) 40px; } footer > * { max-width: 1500px; margin-inline: auto; } footer h2 { font-size: clamp(30px, 3.4vw, 52px); line-height: 1.05; letter-spacing: -.02em; }
+footer { position: relative; background: var(--deep); color: var(--on-deep); padding: clamp(48px, 6vw, 92px) var(--gutter) 40px; } footer > * { max-width: var(--page); margin-inline: auto; } footer h2 { font-size: clamp(30px, 3.4vw, 52px); line-height: 1.05; letter-spacing: -.02em; }
 .write { margin-top: 14px; font-size: 20px; } .write a { display: inline-block; padding: 9px 0; font-weight: 700; }
 .papers { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr)); gap: 36px clamp(28px, 6vw, 100px); margin-block: clamp(28px, 3.4vw, 52px) clamp(40px, 5vw, 76px); }
 .papers > div { display: grid; grid-template: auto 1fr / 64px minmax(0, 1fr); gap: 4px 20px; } .papers img { width: 64px; height: 64px; border-radius: 23%; grid-row: span 2; } .papers h3 { font-size: 22px; } .papers p { display: flex; flex-wrap: wrap; gap: 0 22px; } .papers a { padding: 11px 0; }
