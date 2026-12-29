@@ -29,9 +29,19 @@
     <xhtml:link rel="alternate" hreflang="ro" href="https://colibri-apps.com/mizerie/ro/support.html"/>
   </url>
   <url>
+    <loc>https://colibri-apps.com/privacy/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://colibri-apps.com/privacy/"/>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://colibri-apps.com/ro/privacy/"/>
+  </url>
+  <url>
     <loc>https://colibri-apps.com/ro/</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://colibri-apps.com/"/>
     <xhtml:link rel="alternate" hreflang="ro" href="https://colibri-apps.com/ro/"/>
+  </url>
+  <url>
+    <loc>https://colibri-apps.com/ro/privacy/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://colibri-apps.com/privacy/"/>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://colibri-apps.com/ro/privacy/"/>
   </url>
   <url>
     <loc>https://colibri-apps.com/ski-monitor/</loc>
