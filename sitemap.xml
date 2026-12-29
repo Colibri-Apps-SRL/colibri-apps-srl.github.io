@@ -1,6 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
+    <loc>https://colibri-apps.com/company/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://colibri-apps.com/company/"/>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://colibri-apps.com/ro/company/"/>
+  </url>
+  <url>
     <loc>https://colibri-apps.com/</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://colibri-apps.com/"/>
     <xhtml:link rel="alternate" hreflang="ro" href="https://colibri-apps.com/ro/"/>
@@ -32,6 +37,11 @@
     <loc>https://colibri-apps.com/privacy/</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://colibri-apps.com/privacy/"/>
     <xhtml:link rel="alternate" hreflang="ro" href="https://colibri-apps.com/ro/privacy/"/>
+  </url>
+  <url>
+    <loc>https://colibri-apps.com/ro/company/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://colibri-apps.com/company/"/>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://colibri-apps.com/ro/company/"/>
   </url>
   <url>
     <loc>https://colibri-apps.com/ro/</loc>
