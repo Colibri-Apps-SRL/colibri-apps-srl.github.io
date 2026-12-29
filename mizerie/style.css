@@ -32,6 +32,14 @@ mark { background: var(--berry-400); color: var(--velvet-950); padding: 0 6px; b
 .rounds { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; margin: 48px 0 24px; }
 .rounds h2 { margin-top: 0; color: var(--bulb-300); }
 .soon { text-align: center; color: var(--velvet-50); font-weight: 800; margin-top: 48px; }
+.stores { display: flex; flex-wrap: wrap; justify-content: center; gap: 16px; margin-top: 48px; }
+.stores a { background: var(--bulb-300); color: var(--velvet-950); font-weight: 800; text-decoration: none; padding: 14px 28px; border-radius: 14px; min-width: 180px; text-align: center; }
+.steps { list-style: none; counter-reset: step; padding: 0; margin: 0; display: grid; gap: 20px; }
+.steps li { counter-increment: step; margin: 0; padding: 20px 24px 8px 76px; position: relative; border: 2px solid var(--velvet-600); border-radius: 20px; }
+.steps li::before { content: counter(step); position: absolute; left: 20px; top: 20px; width: 40px; height: 40px; border-radius: 50%; display: grid; place-content: center; background: var(--bulb-300); color: var(--velvet-950); font-weight: 800; }
+.steps h2, .aside h2 { margin-top: 4px; }
+.steps .soon, .steps .stores { text-align: left; justify-content: flex-start; margin: 0 0 16px; }
+.aside { margin-top: 40px; }
 .door { min-height: 90vh; display: grid; place-content: center; justify-items: center; gap: 32px; }
 .door nav { display: flex; gap: 32px; font-size: 24px; }
 @media (max-width: 760px) {
