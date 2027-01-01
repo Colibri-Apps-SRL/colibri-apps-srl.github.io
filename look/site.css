@@ -52,7 +52,10 @@ nav { display: flex; gap: clamp(14px, 2.4vw, 34px); font-weight: 600; font-size:
 .live :is(.first, .second) :is(.words, .note) { transition: opacity .4s .2s; } .live body:not(.on-studio) .first :is(.words, .note), .live .on-studio .second :is(.words, .note) { opacity: 0; transition: opacity .2s; }
 .live body:not(.on-studio) .first :is(p, a), .live .on-studio .second :is(p, a) { pointer-events: none; }
 /* The company in a few sentences, under the headline: beside its details in a wide window, before them on a phone. */
-.told .words { grid-template-rows: auto 1fr; } .told .more { grid-area: 1 / 2 / span 2; } .about { display: grid; gap: 12px; max-width: 34em; padding: 8px 0 72px; /* the ground of the picture fades out below the last line */ font-size: clamp(17px, 1.4vw, 20px); line-height: 1.45; } .about p { text-wrap: pretty; } .scene.told { min-height: max(118vh, 1000px); }
+.told .words { grid-template-rows: auto 1fr; } .told .more { grid-area: 1 / 2 / span 2; } .about { display: grid; gap: 12px; max-width: 34em; padding: 8px 0 72px; /* the ground of the picture fades out below the last line */ font-size: clamp(17px, 1.4vw, 20px); line-height: 1.45; } .about p { text-wrap: pretty; } .scene.told { min-height: 0; padding-bottom: clamp(330px, 34vw, 720px); } /* the whole picture, and no more */
+/* What the company works on and how to reach it: side by side under the picture, one under the other on a phone. */
+.parts { position: relative; background: var(--studio); padding: clamp(44px, 5vw, 84px) var(--gutter) clamp(56px, 6vw, 100px); } .parts > div { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 44px clamp(28px, 6vw, 80px); max-width: var(--page); margin: auto; }
+.parts section { display: grid; gap: 12px; align-content: start; max-width: 34em; font-size: clamp(17px, 1.4vw, 20px); line-height: 1.45; } .parts h2 { font-size: clamp(26px, 2.4vw, 34px); line-height: 1.15; letter-spacing: -.015em; } .parts p { text-wrap: pretty; }
 h1, .scene h2 { font-weight: 700; font-size: clamp(42px, 6vw, 78px); line-height: .98; letter-spacing: -.025em; }
 .ski :is(h1, h2) { font-stretch: 125%; font-weight: 800; } .mizerie :is(h1, h2) { font-stretch: 68%; font-weight: 800; font-size: clamp(60px, 8.6vw, 112px); letter-spacing: -.01em; line-height: .88; }
 .more { display: grid; gap: 14px; padding-top: .5em; max-width: 34em; font-size: clamp(17px, 1.3vw, 18px); } .more p { text-wrap: pretty; }
@@ -129,7 +132,7 @@ footer { position: relative; background: var(--deep); color: var(--on-deep); pad
 @media (max-width: 800px) {
   .words, .paper { grid-template-columns: minmax(0, 1fr); } .words { gap: 12px; } .more { padding-top: 0; } .scene { min-height: max(122vh, 780px); }
   .logo-bird { width: 38px; height: 40px; } .logo-name { display: none; } header { gap: 12px; } nav { font-size: 16px; }
-  .scene h2 { font-size: clamp(38px, 10.4vw, 66px); } .scene.mizerie h2 { font-size: clamp(60px, 17vw, 110px); } .facts { grid-template-columns: minmax(0, 40%) minmax(0, 1fr); gap: 4px 16px; font-size: 16px; } .scene.short { min-height: max(112vh, 860px); } .told .words { grid-template-rows: none; } .told .more { grid-area: auto; padding: 10px 0 48px; } .about { padding-bottom: 0; } .scene.told { min-height: max(138vh, 1180px); }
+  .scene h2 { font-size: clamp(38px, 10.4vw, 66px); } .scene.mizerie h2 { font-size: clamp(60px, 17vw, 110px); } .facts { grid-template-columns: minmax(0, 40%) minmax(0, 1fr); gap: 4px 16px; font-size: 16px; } .scene.short { min-height: max(112vh, 860px); } .told .words { grid-template-rows: none; } .told .more { grid-area: auto; padding: 10px 0 48px; } .about { padding-bottom: 0; } .parts > div { grid-template-columns: minmax(0, 1fr); } .scene.told { min-height: 0; padding-bottom: max(250px, 76vw); }
   .paper { padding-top: 104px; gap: 30px; } .aside { position: static; } .aside ul { display: flex; flex-wrap: wrap; gap: 0 20px; border: 0; } .aside li { border: 0; }
 }
 @media (max-width: 640px) { /* one under the other, so the screens stay large */

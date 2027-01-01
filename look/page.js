@@ -13,7 +13,7 @@
     let on = scenes[0];
     // The first app takes the place of the first words, where they stand; the others come in from below, with their picture under them.
     for (const s of scenes) if (s.getBoundingClientRect().top < innerHeight * (surface ? (s.classList.contains('second') ? 0.1 : 0.98) : 0.62)) on = s;
-    const text = on.querySelector('.words').getBoundingClientRect(); surface?.under(parseFloat(getComputedStyle(on).paddingTop) + text.height, text.bottom);
+    const text = on.querySelector('.words').getBoundingClientRect(); surface?.under(parseFloat(getComputedStyle(on).paddingTop) + text.height, text.bottom, on.classList.contains('told'));
     const name = on.dataset.scene; if (name === current) return; current = name; document.body.className = `on-${name}`; surface?.show(name);
   };
   document.querySelector('.second')?.addEventListener('focusin', (e) => { if (current === 'studio') e.currentTarget.scrollIntoView(); });

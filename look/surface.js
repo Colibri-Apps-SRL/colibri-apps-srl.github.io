@@ -163,7 +163,7 @@ window.Surface = (canvas, options = {}) => {
   const waves = []; const top = new Float32Array(N); // the heights with the waves on them
   const h = new Float32Array(N); const v = new Float32Array(N); const goal = new Float32Array(N); const color = new Float32Array(N * 3); const tint = new Float32Array(N * 3); const delay = new Float32Array(N); const done = new Uint8Array(N).fill(1);
   let scene = null; let dark = !!options.dark; let since = 1e9; let running = false; let last = 0; let calm = 0;
-  let cam = null; let from = null; let to = null; let rest = 0; let line = 0; let drift = 0; /* rest, line: where the words end, at rest and now, in pixels from the top */ const now = { ground: [1, 1, 1], shade: [0.5, 0.5, 0.6] }; let was = null;
+  let cam = null; let from = null; let to = null; let rest = 0; let line = 0; let tied = false; let drift = 0; /* rest, line: where the words end, at rest and now, in pixels from the top */ const now = { ground: [1, 1, 1], shade: [0.5, 0.5, 0.6] }; let was = null;
   const hand = { x: 0, y: 0, on: 0, want: 0, lean: 0, leanTo: 0 }; let matrix = null; let eye = null;
   const LIGHT = [0.62, 0.50]; const LS = 0.62; // the lamp stands to the upper right, as in the pictures of the phones
 
@@ -184,7 +184,8 @@ window.Surface = (canvas, options = {}) => {
 
   // The picture stays under the words: it stands where its scene wants it, or lower, and smaller when the window is short.
   // On a phone the ground around HELLO WORLD reaches well above its letters.
-  const gap = () => (scene === 'hello' && tall() ? 100 : 30); const height = () => Math.max(cam.y, (line + gap()) / canvas.clientHeight + cam.crest / 2);
+  const gap = () => (scene === 'hello' && tall() ? 100 : 30); const stand = (end) => Math.max(cam.y, (end + gap()) / canvas.clientHeight + cam.crest / 2);
+  const height = () => (tied ? stand(rest) + (line - rest) / canvas.clientHeight : stand(line)); // tied: the picture scrolls away with its words, as one page
   function aim() {
     const c = SCENES[scene].view(); c.wide *= Math.max(1, canvas.clientWidth / (options.widest?.() || Infinity)); const wide = c.wide; const g = to.ground;
     const seen = []; for (let i = 0; i < N; i += 1) { const out = smooth(0.62, 1, Math.hypot(((i % C) + 0.5 - C / 2) / (C / 2), (((i / C) | 0) + 0.5 - R / 2) / (R / 2))); if (Math.max(...[0, 1, 2].map((q) => Math.abs(tint[i * 3 + q] - g[q]))) * (1 - out) > 0.1) seen.push(i); }
@@ -244,7 +245,7 @@ window.Surface = (canvas, options = {}) => {
     show, blocks: N,
     theme(d) { if (d !== dark) { dark = d; if (scene) show(scene, { again: true, quick: true }); } },
     word(lines) { words = lines; if (scene === 'mizerie') show('mizerie', { again: true, quick: true }); },
-    under(atRest, now2) { const fit = Math.abs(atRest - rest) > 1; rest = atRest; if (!scene || !cam) { line = now2; return; } const y0 = height(); line = now2; if (fit) { Object.assign(to, aim()); if (since > 1.5) { from = { ...to }; Object.assign(cam, { wide: to.wide, crest: to.crest }); } } if (fit || Math.abs(height() - y0) > 1e-4) wake(); },
+    under(atRest, now2, asOne = false) { const fit = Math.abs(atRest - rest) > 1; rest = atRest; tied = asOne; if (!scene || !cam) { line = now2; return; } const y0 = height(); line = now2; if (fit) { Object.assign(to, aim()); if (since > 1.5) { from = { ...to }; Object.assign(cam, { wide: to.wide, crest: to.crest }); } } if (fit || Math.abs(height() - y0) > 1e-4) wake(); },
     refresh() { if (scene) show(scene, { again: true, quick: true }); },
     point(x, y) { const p = under(x, y); hand.leanTo = still.matches ? 0 : (x / innerWidth) * 2 - 1; if (p && !still.matches) { [hand.x, hand.y] = p; hand.want = 1; } else hand.want = 0; wake(); },
     leave() { hand.want = 0; hand.leanTo = 0; wake(); },
