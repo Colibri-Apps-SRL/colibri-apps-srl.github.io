@@ -1,47 +1,14 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
-    <loc>https://colibri-apps.com/company/</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://colibri-apps.com/company/"/>
-    <xhtml:link rel="alternate" hreflang="ro" href="https://colibri-apps.com/ro/company/"/>
-  </url>
-  <url>
     <loc>https://colibri-apps.com/</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://colibri-apps.com/"/>
     <xhtml:link rel="alternate" hreflang="ro" href="https://colibri-apps.com/ro/"/>
   </url>
   <url>
-    <loc>https://colibri-apps.com/mizerie/en/</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://colibri-apps.com/mizerie/en/"/>
-    <xhtml:link rel="alternate" hreflang="ro" href="https://colibri-apps.com/mizerie/ro/"/>
-  </url>
-  <url>
-    <loc>https://colibri-apps.com/mizerie/en/support.html</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://colibri-apps.com/mizerie/en/support.html"/>
-    <xhtml:link rel="alternate" hreflang="ro" href="https://colibri-apps.com/mizerie/ro/support.html"/>
-  </url>
-  <url>
-    <loc>https://colibri-apps.com/mizerie/licences/</loc>
-  </url>
-  <url>
-    <loc>https://colibri-apps.com/mizerie/ro/</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://colibri-apps.com/mizerie/en/"/>
-    <xhtml:link rel="alternate" hreflang="ro" href="https://colibri-apps.com/mizerie/ro/"/>
-  </url>
-  <url>
-    <loc>https://colibri-apps.com/mizerie/ro/support.html</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://colibri-apps.com/mizerie/en/support.html"/>
-    <xhtml:link rel="alternate" hreflang="ro" href="https://colibri-apps.com/mizerie/ro/support.html"/>
-  </url>
-  <url>
     <loc>https://colibri-apps.com/privacy/</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://colibri-apps.com/privacy/"/>
     <xhtml:link rel="alternate" hreflang="ro" href="https://colibri-apps.com/ro/privacy/"/>
-  </url>
-  <url>
-    <loc>https://colibri-apps.com/ro/company/</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://colibri-apps.com/company/"/>
-    <xhtml:link rel="alternate" hreflang="ro" href="https://colibri-apps.com/ro/company/"/>
   </url>
   <url>
     <loc>https://colibri-apps.com/ro/</loc>
@@ -52,28 +19,5 @@
     <loc>https://colibri-apps.com/ro/privacy/</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://colibri-apps.com/privacy/"/>
     <xhtml:link rel="alternate" hreflang="ro" href="https://colibri-apps.com/ro/privacy/"/>
-  </url>
-  <url>
-    <loc>https://colibri-apps.com/ski-monitor/</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://colibri-apps.com/ski-monitor/"/>
-    <xhtml:link rel="alternate" hreflang="ro" href="https://colibri-apps.com/ski-monitor/ro/"/>
-  </url>
-  <url>
-    <loc>https://colibri-apps.com/ski-monitor/maps/</loc>
-  </url>
-  <url>
-    <loc>https://colibri-apps.com/ski-monitor/ro/</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://colibri-apps.com/ski-monitor/"/>
-    <xhtml:link rel="alternate" hreflang="ro" href="https://colibri-apps.com/ski-monitor/ro/"/>
-  </url>
-  <url>
-    <loc>https://colibri-apps.com/ski-monitor/ro/support/</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://colibri-apps.com/ski-monitor/support/"/>
-    <xhtml:link rel="alternate" hreflang="ro" href="https://colibri-apps.com/ski-monitor/ro/support/"/>
-  </url>
-  <url>
-    <loc>https://colibri-apps.com/ski-monitor/support/</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://colibri-apps.com/ski-monitor/support/"/>
-    <xhtml:link rel="alternate" hreflang="ro" href="https://colibri-apps.com/ski-monitor/ro/support/"/>
   </url>
 </urlset>
